@@ -1,0 +1,1 @@
+export { CCBPVitestReporter } from './entry';
