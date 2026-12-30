@@ -4,8 +4,8 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "export NODE_OPTIONS=\"--max-old-space-size=4096\" && vite",
-    "build": "export NODE_OPTIONS=\"--max-old-space-size=4096\" && vite build",
+    "dev": "vite",
+    "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview"
   },
@@ -30,8 +30,6 @@
     "vite": "6.2.0",
     "vite-plugin-eslint": "1.8.1"
   },
-
-  
   "pnpm": {
     "overrides": {
       "rollup": "4.62.2"
