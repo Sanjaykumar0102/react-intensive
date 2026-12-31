@@ -1,7 +1,1 @@
-const Counter = () => {
-    return(
-        <div>
-            
-        </div>
-    )
-}
+const Counter = () => {}
