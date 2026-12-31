@@ -1,12 +1,9 @@
-import {useState, useEffect} from 'react'
+import {useState} from 'react'
 
 import './index.css'
 
 const Scoreboard = () => {
   const [score, setScore] = useState(0)
-  useEffect(() => {
-    document.title = `Score: ${score}`
-  })
 
   const onIncrement = () => {
     setScore(prevScore => prevScore + 1)
