@@ -66,8 +66,6 @@ const LoginForm = () => {
     }
   }
 
-  const jwt
-
   return (
     <div className="login-form-container">
       <img
