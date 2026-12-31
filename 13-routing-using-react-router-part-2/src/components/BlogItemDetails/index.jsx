@@ -1,31 +1,15 @@
-import {useParams} from 'react-router'
-import {useState, useEffect} from 'react'
 import './index.css'
 
-const BlogItemDetails = () => {
-  const [blogData, setBlogData] = useState({})
-  const {id} = useParams()
-  console.log(id)
-  const apiUrl = `https://apis.ccbp.in/blogs/${id}`
-  useEffect(() => {
-    const getBlogData = async () => {
-      const response = await fetch(apiUrl)
-      const fetchedData = await response.json()
-      const formattedData = {
-        uniqueId: fetchedData.id,
-        title: fetchedData.title,
-        imageUrl: fetchedData.image_url,
-        avatarUrl: fetchedData.avatar_url,
-        author: fetchedData.author,
-        content: fetchedData.content,
-        topic: fetchedData.topic,
-      }
-      console.log(formattedData)
-      setBlogData(formattedData)
-    }
-    getBlogData()
-  }, [])
+const blogData = {
+  title: 'Blog Name',
+  imageUrl: 'https://assets.ccbp.in/frontend/react-js/placeholder-3-img.png',
+  avatarUrl: 'https://assets.ccbp.in/frontend/react-js/avatar-img.png',
+  author: 'Author Name',
+  content:
+    'Lorem Ipsum is simply dummy text of the printing and typesetting industry.',
+}
 
+const BlogItemDetails = () => {
   const renderBlogItemDetails = () => {
     const {title, imageUrl, content, avatarUrl, author} = blogData
 
