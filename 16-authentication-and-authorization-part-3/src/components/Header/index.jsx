@@ -6,8 +6,7 @@ import './index.css'
 
 const Header = () => {
   const navigate = useNavigate()
-
-  const onCLickLogOut = () => {
+  const onClickLogout = () => {
     Cookies.remove('jwt_token')
     navigate('/login', {replace: true})
   }
@@ -24,11 +23,7 @@ const Header = () => {
             />
           </Link>
 
-          <button
-            type="button"
-            className="nav-mobile-btn"
-            onClick={onCLickLogOut}
-          >
+          <button type="button" className="nav-mobile-btn">
             <img
               src="https://assets.ccbp.in/frontend/react-js/nxt-trendz-log-out-img.png"
               alt="nav logout"
@@ -67,7 +62,7 @@ const Header = () => {
           <button
             type="button"
             className="logout-desktop-btn"
-            onClick={onCLickLogOut}
+            onClick={onClickLogout}
           >
             Logout
           </button>

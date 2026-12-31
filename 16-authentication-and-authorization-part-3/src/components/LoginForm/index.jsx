@@ -76,9 +76,8 @@ const LoginForm = () => {
       onSubmitFailure(data.error_msg)
     }
   }
-
-  const jwt_token = Cookies.get('jwt_token')
-  if (jwt_token !== undefined) {
+  const jwtToken = Cookies.get('jwt_token')
+  if (jwtToken !== undefined) {
     return <Navigate to="/" />
   }
 
