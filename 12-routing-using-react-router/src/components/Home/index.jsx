@@ -31,8 +31,6 @@ const Home = () => {
     getBlogs()
   }, [])
 
-  console.log('hii')
-
   const renderBlogsData = () => {
     return (
       <ul className="blogs-list">
