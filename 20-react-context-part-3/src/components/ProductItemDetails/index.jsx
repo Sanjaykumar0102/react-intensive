@@ -1,9 +1,9 @@
-import {use, useState, useEffect} from 'react'
+import {useState, useEffect} from 'react'
 import {Link, useParams} from 'react-router'
 import Cookies from 'js-cookie'
 import BeatLoader from 'react-spinners/BeatLoader'
 import {BsPlusSquare, BsDashSquare} from 'react-icons/bs'
-import CartContext from '../../context/CartContext'
+
 import Header from '../Header'
 import SimilarProductItem from '../SimilarProductItem'
 
@@ -23,8 +23,6 @@ const ProductItemDetails = () => {
     errorMsg: null,
   })
   const [quantity, setQuantity] = useState(1)
-  const value = use(CartContext)
-  const {addCartItem} = value
   const {id} = useParams()
 
   const getFormattedData = data => ({
@@ -88,12 +86,6 @@ const ProductItemDetails = () => {
 
   const onIncrementQuantity = () => {
     setQuantity(prevQuantity => prevQuantity + 1)
-  }
-
-  const onClickAddToCart = () => {
-    const {data} = apiResponse
-    const {productDetails} = data
-    addCartItem({...productDetails, quantity})
   }
 
   const renderLoadingView = () => (
@@ -185,11 +177,7 @@ const ProductItemDetails = () => {
                 />
               </button>
             </div>
-            <button
-              type="button"
-              className="button add-to-cart-btn"
-              onClick={onClickAddToCart}
-            >
+            <button type="button" className="button add-to-cart-btn">
               ADD TO CART
             </button>
           </div>

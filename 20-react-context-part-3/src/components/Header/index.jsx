@@ -1,13 +1,10 @@
 import {Link} from 'react-router'
 import Cookies from 'js-cookie'
-import {use} from 'react'
 import {useNavigate} from 'react-router'
-import CartContext from '../../context/CartContext'
+
 import './index.css'
 
 const Header = () => {
-  const value = use(CartContext)
-  const {cartList} = value
   const navigate = useNavigate()
   const onClickLogout = () => {
     Cookies.remove('jwt_token')
@@ -59,9 +56,6 @@ const Header = () => {
             <li className="nav-menu-item">
               <Link to="/cart" className="nav-link">
                 Cart
-                {cartList.length !== 0 ? (
-                  <span className="cart-count-badge">{cartList.length}</span>
-                ) : null}
               </Link>
             </li>
           </ul>
@@ -102,9 +96,6 @@ const Header = () => {
                 alt="nav cart"
                 className="nav-bar-img"
               />
-              {cartList.length !== 0 ? (
-                <span className="cart-count-badge">{cartList.length}</span>
-              ) : null}
             </Link>
           </li>
         </ul>
